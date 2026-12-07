@@ -25,4 +25,21 @@ docker push "habeeb18y/program-6:latest"
 
 docker login ghcr.io -u habeeb18y
 docker tag program-6:latest ghcr.io/habeeb18y/program-6:latest
+echo "YOUR_NEW_GITHUB_PAT" | sudo docker login ghcr.io -u habeeb18y --password-stdin
 docker push ghcr.io/habeeb18y/program-6:latest
+
+
+nano .gitignore
+node_modules/
+.env
+*.log
+
+git init
+git branch -M main
+git remote add origin https://github.com/habeeb18y/program-6.git
+git remote set-url origin https://github.com/habeeb18y/program-6.git
+git remote -v
+git add .
+git status
+git commit -m "Initial commit"
+git push -u origin main
